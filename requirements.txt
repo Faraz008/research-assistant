@@ -1,0 +1,10 @@
+google-genai
+openai
+pydantic
+pydantic-settings
+httpx
+feedparser
+psycopg[binary]
+pytest
+ruff
+pre-commit
