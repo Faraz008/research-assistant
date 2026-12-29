@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     groq_api_key: str = ""
     openalex_api_key: str = ""
-    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_model: str = "gemini-3.8-flash"
     groq_model: str = "openai/gpt-oss-120b"
     llm_provider: str = "gemini"
     cache_mode: str = "auto"  # auto, replay or live
