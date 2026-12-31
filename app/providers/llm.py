@@ -9,7 +9,8 @@ from app.engine.errors import status_of
 from app.providers import gemini, groq
 
 PROVIDERS = {"gemini": gemini.call, "groq": groq.call}
-MIN_GAP = {"gemini": 5.0, "groq": 7.0}
+MIN_GAP = {"gemini": 5.0, "groq": 20.0}
+
 _last_call: dict[str, float] = {}
 CALL_LOG: list[dict] = []
 
@@ -18,7 +19,12 @@ def _send(provider, system, prompt, schema):
     """Send one provider request and record its usage."""
     usage.reserve()
 
-    wait = MIN_GAP[provider] - (time.monotonic() - _last_call.get(provider, 0))
+    gap = MIN_GAP[provider]
+
+    if gap and usage.current.get():
+        wait = usage.take_slot(provider, gap)
+    else:
+        wait = gap - (time.monotonic() - _last_call.get(provider, 0))
 
     if wait > 0:
         time.sleep(wait)

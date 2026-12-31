@@ -3,6 +3,8 @@ import json
 import threading
 from contextlib import contextmanager
 
+import httpx
+
 from app.config import settings
 from app.engine import store, usage
 from app.engine.errors import is_permanent
@@ -91,7 +93,13 @@ def run_once(owner, steps=STEPS, lease=60):
                 reused,
             )
 
-        except (OSError, TimeoutError, ValueError, RuntimeError) as error:
+        except (
+            OSError,
+            TimeoutError,
+            ValueError,
+            RuntimeError,
+            httpx.HTTPError,
+        ) as error:
             message = f"{type(error).__name__}: {error}"
 
             print("  failed:", message[:200])

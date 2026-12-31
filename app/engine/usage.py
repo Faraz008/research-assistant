@@ -43,3 +43,16 @@ def record(provider, tokens_in, tokens_out, latency_ms, outcome):
             "UPDATE runs SET tokens_used=tokens_used+%s WHERE id=%s",
             (tokens_in + tokens_out, run_id),
         )
+
+
+def take_slot(provider: str, gap: float) -> float:
+    """Reserve the next call time and return how many seconds to wait."""
+    with connect() as conn:
+        row = conn.execute(
+            "INSERT INTO rate_slots VALUES (%(p)s, now() + make_interval(secs => %(g)s)) "
+            "ON CONFLICT (provider) DO UPDATE SET next_at = "
+            "greatest(rate_slots.next_at, now()) + make_interval(secs => %(g)s) "
+            "RETURNING extract(epoch FROM next_at - now()) - %(g)s AS wait",
+            {"p": provider, "g": float(gap)},
+        ).fetchone()
+    return max(0.0, float(row["wait"]))

@@ -9,3 +9,5 @@ pytest
 ruff
 pre-commit
 alembic
+trafilatura 
+pypdf

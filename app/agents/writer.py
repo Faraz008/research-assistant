@@ -11,9 +11,7 @@ class Report(BaseModel):
 
 
 def write(
-    question: str,
-    sub_questions: list[str],
-    evidence: dict[str, str],
+    question: str, sub_questions: list[str], evidence: dict[str, str], conflicts=()
 ) -> Report:
     if not evidence:
         raise ValueError("Cannot generate a report without evidence.")
@@ -28,6 +26,7 @@ def write(
     lines = "\n".join(f"{key}: {value}" for key, value in evidence.items())
 
     prompt = f"Question: {question}\nCover: {sub_questions}\nEvidence:\n{lines}"
+    prompt += f"\nMention these conflicts if the evidence shows them: {list(conflicts)}"
 
     def check(report):
         unknown = set(re.findall(r"E\d+", report.body_markdown)) - set(evidence)

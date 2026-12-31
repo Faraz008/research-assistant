@@ -1,5 +1,6 @@
 import hashlib
 import json
+import uuid
 from collections.abc import Callable
 from pathlib import Path
 from typing import TypeVar
@@ -39,7 +40,7 @@ def cached(
         exist_ok=True,
     )
 
-    temp = path.with_suffix(".tmp")
+    temp = path.with_suffix(f".{uuid.uuid4().hex}.tmp")
 
     temp.write_text(
         json.dumps(
