@@ -121,6 +121,7 @@ def search(query: str, limit: int = 4) -> list[Paper]:
             url=item.get("doi") or item["id"],
             doi=item.get("doi"),
             source="openalex",
+            pdf_url=(item.get("best_oa_location") or {}).get("pdf_url"),
         )
         for item in cached("openalex", params, fetch)
     ]

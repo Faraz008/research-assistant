@@ -31,4 +31,7 @@ def search(query: str, limit: int = 4) -> list[Paper]:
             for e in feedparser.parse(response.text).entries
         ]
 
-    return [Paper(**item) for item in cached("arxiv", params, fetch)]
+    return [
+        Paper(**item, pdf_url=item["url"].replace("/abs/", "/pdf/"))
+        for item in cached("arxiv", params, fetch)
+    ]

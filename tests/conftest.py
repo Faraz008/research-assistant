@@ -6,7 +6,7 @@ from alembic.config import Config
 from app.config import settings
 from app.engine import store
 
-ADMIN = "postgresql://research:research@localhost:5433/research"
+ADMIN = "postgresql://research:research@127.0.0.1:5433/research"
 
 
 @pytest.fixture

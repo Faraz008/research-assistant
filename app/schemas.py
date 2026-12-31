@@ -8,3 +8,6 @@ class Paper(BaseModel):
     url: str
     doi: str | None = None
     source: str
+    pdf_url: str | None = None
+    kind: str = "paper"  # paper or web
+    score: float = 0.0
